@@ -121,6 +121,9 @@ These commands blend mathematical, stack-based, and quantum-inspired concepts wi
 ---
 
 # **Joy**
+
+https://hypercubed.github.io/joy/html/j01tut.html
+
 - **Overview**:
   - A minimalist, stack-based, concatenative programming language.
   - It influenced modern languages like Factor.
