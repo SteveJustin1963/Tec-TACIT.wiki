@@ -334,4 +334,113 @@ based on their common and unique functionalities:
    - Focuses on minimalism and purity, sticking with basic lists and quotations.
    - Includes simpler, more concise control structures like `ifte`.
 
-# fb chat
+# DeepSeek R1 review
+
+Here's an expanded command set for **Tacit**, designed to create a complete APL-inspired concatenative language while leveraging its chunked memory model:
+
+---
+
+### **Core Stack Operations** (Joy/Forth-inspired)
+| Command      | Description                          | Example                      |
+|--------------|--------------------------------------|------------------------------|
+| `DUP`        | Duplicate top element                | `5 DUP → 5 5`                |
+| `DROP`       | Remove top element                   | `5 6 DROP → 5`               |
+| `SWAP`       | Swap top two elements                | `5 6 SWAP → 6 5`             |
+| `ROT`        | Rotate top three elements            | `1 2 3 ROT → 2 3 1`          |
+| `OVER`       | Copy second element to top           | `5 6 OVER → 5 6 5`           |
+| `ROLL`       | Rotate stack elements by `n`         | `1 2 3 4 2 ROLL → 1 3 4 2`   |
+| `CLEAR`      | Clear the stack                      | `1 2 CLEAR → (empty)`        |
+
+---
+
+### **APL-Style Array Programming**
+| Command        | Description                          | Example                      |
+|----------------|--------------------------------------|------------------------------|
+| `ARRAY`        | Create an array from stack elements  | `1 2 3 4 ARRAY → [1 2 3 4]`  |
+| `IOTA`         | Generate sequence (⍳)               | `5 IOTA → [1 2 3 4 5]`       |
+| `RHO`          | Reshape array (⍴)                   | `[1 2 3 4] [2 2] RHO → [[1 2][3 4]]` |
+| `REDUCE`       | Fold array with operator (/)         | `[1 2 3 4] [+] REDUCE → 10`  |
+| `SCAN`         | Prefix scan (\)                      | `[1 2 3] [+] SCAN → [1 3 6]` |
+| `INNER-PRODUCT`| Matrix inner product (`.`)           | `[[1 2][3 4]] [[5 6][7 8]] INNER-PRODUCT → [[19 22][43 50]]` |
+| `TRANSPOSE`    | Transpose matrix (⍉)                | `[[1 2][3 4]] TRANSPOSE → [[1 3][2 4]]` |
+| `EACH`         | Apply function to elements           | `[1 2 3] [SQRT] EACH → [1 1.414 1.732]` |
+
+---
+
+### **Memory Model Integration**
+| Command          | Description                          | Example                      |
+|------------------|--------------------------------------|------------------------------|
+| `CHUNK`          | Allocate new chunk                   | `CHUNK → addr`               |
+| `SPLIT`          | Split array into chunked memory      | `[1 2 3 4 5 6 7 8] SPLIT → [chunk1 chunk2]` |
+| `MERGE`          | Merge chunks into contiguous array   | `[chunk1 chunk2] MERGE → [1 2 3 4 5 6 7 8]` |
+| `CHUNK-LEN`      | Get used length of chunk             | `chunk1 CHUNK-LEN → 4`       |
+| `CHUNK-TYPE`     | Get/set chunk type metadata          | `chunk1 CHUNK-TYPE → 0x11`   |
+
+---
+
+### **Mathematical Operations**
+| Command      | Description                          | Example                      |
+|--------------|--------------------------------------|------------------------------|
+| `DOT`        | Vector dot product                   | `[1 2] [3 4] DOT → 11`       |
+| `DET`        | Matrix determinant                   | `[[1 2][3 4]] DET → -2`      |
+| `FFT`        | Fast Fourier Transform               | `[1 0 1 0] FFT → [complex_array]` |
+| `COMPOSE`    | Function composition                 | `[SQRT] [INC] COMPOSE → [SQRT-INC]` |
+
+---
+
+### **Control Structures**
+| Command      | Description                          | Example                      |
+|--------------|--------------------------------------|------------------------------|
+| `IFTE`       | If-then-else (Joy-style)             | `condition [true-branch] [false-branch] IFTE` |
+| `WHILE`      | While loop                           | `[condition] [body] WHILE`   |
+| `CASE`       | Pattern matching                     | `value [0: "zero" 1: "one" *: "other"] CASE` |
+
+---
+
+### **Quantum-Inspired Extensions**
+| Command      | Description                          | Example                      |
+|--------------|--------------------------------------|------------------------------|
+| `QUBIT`      | Create qubit state                   | `QUBIT → |0〉`              |
+| `MEASURE`    | Collapse quantum state               | `|ψ〉 MEASURE → 0/1`         |
+| `CNOT`       | Apply controlled-NOT gate            | `|control〉 |target〉 CNOT` |
+
+---
+
+### **System Utilities**
+| Command          | Description                          | Example                      |
+|------------------|--------------------------------------|------------------------------|
+| `MODE`           | Switch modes (Low/High-level)        | `"HIGH-LEVEL" MODE`          |
+| `PROFILE`        | Memory usage statistics              | `PROFILE → {used: 70%, chunks: 42}` |
+| `SERIALIZE`      | Convert data to byte stream          | `[1 2 3] SERIALIZE → 0xA1B2C3` |
+
+---
+
+### **APL Symbol Equivalents**
+Implement symbolic shorthand for common operations (using ASCII approximations):
+
+| APL    | Tacit Command | Example                 |
+|--------|---------------|-------------------------|
+| `⍴`    | `RHO`         | `[1 2 3 4] [2 2] RHO`  |
+| `⍳`    | `IOTA`        | `5 IOTA`                |
+| `+.×`  | `INNER-PRODUCT`| `matrix1 matrix2 INNER-PRODUCT` |
+| `⌈/`   | `[MAX] REDUCE` | `[3 1 4] [MAX] REDUCE` |
+| `∘.`   | `OUTER-PRODUCT`| `vec1 vec2 OUTER-PRODUCT` |
+
+---
+
+### **Example Program**
+Matrix multiplication using chunked memory:
+```tacit
+[[1 2] [3 4]] SPLIT → chunk1
+[[5 6] [7 8]] SPLIT → chunk2
+chunk1 chunk2 [MERGE] [INNER-PRODUCT] COMPOSE → result
+result MERGE DISPLAY
+```
+
+This design preserves Tacit's memory efficiency while providing APL-like expressiveness through:
+1. Concise array/matrix operations
+2. Metadata-rich chunk management
+3. Joy/Forth-style stack manipulation
+4. Quantum-inspired extensions for specialized use cases
+
+The language can be extended further with domain-specific vocabularies while maintaining compatibility with Z80-era constraints through its chunked memory model.
